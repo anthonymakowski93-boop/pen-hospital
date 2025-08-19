@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pen medical</title>
+  <meta name="description" content="Pen medical — compassionate care in Philadelphia.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    // Dark mode toggle
+    document.addEventListener('DOMContentLoaded', function(){
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+      btn?.addEventListener('click', ()=>{
+        const now = document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        document.documentElement.setAttribute('data-theme', now);
+        localStorage.setItem('theme', now);
+      });
+      // Back to top
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', ()=>{
+        if (window.scrollY>600) toTop.classList.add('show'); else toTop.classList.remove('show');
+      });
+      toTop?.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    });
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <strong>Pen medical</strong>
+      <nav class="links">
+        <a href="#specialties">Specialties</a>
+        <a href="#services">Services</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#appointment">Appointments</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="toggle" aria-pressed="false">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Compassionate care in the heart of Philadelphia</h1>
+        <p><strong>Address:</strong> 800 Spruce St, Philadelphia, PA 19107, United States</p>
+        <p>Your health comes first. From emergency care to routine visits, our teams are here when you need us.</p>
+        <p class="kv"><a class="btn btn-primary" href="#appointment">Book appointment</a>
+        <a class="btn btn-secondary" href="https://wa.me/17244672116" target="_blank" rel="noopener">WhatsApp: +1 724 467 2116</a></p>
+      </div>
+    </section>
+
+    <section id="specialties" class="section">
+      <div class="container">
+        <h2>Specialties</h2>
+        <div class="grid grid-3">
+          <div class="card list">
+            <div>Cancer</div>
+            <div>Heart and vascular</div>
+            <div>Neurosurgery</div>
+            <div>Orthopaedics</div>
+            <div>Primary care</div>
+            <div>Women's health</div>
+            <div><a href="#">View all specialties</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="grid grid-3">
+          <div class="card list">
+            <div>At home care</div>
+            <div>Emergency care</div>
+            <div>Imaging services</div>
+            <div>Lab services</div>
+            <div>Pharmacies</div>
+            <div>Telehealth</div>
+            <div><a href="#">View all services</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conditions" class="section">
+      <div class="container">
+        <h2>Conditions we treat</h2>
+        <div class="grid grid-3">
+          <div class="card list">
+            <div>Brain, nerve, and spine</div>
+            <div>Cancer &amp; blood disorders</div>
+            <div>Ears, nose, and throat</div>
+            <div>Genes &amp; genetic conditions</div>
+            <div>Lungs &amp; breathing</div>
+            <div>Preventive health</div>
+            <div><a href="#">View all conditions</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointment" class="section">
+      <div class="container">
+        <h2>Book an appointment</h2>
+        <p>We will confirm by WhatsApp within one business day.</p>
+        <form id="apptForm" onsubmit="event.preventDefault(); document.getElementById('confirm').hidden=false; this.reset();" aria-describedby="confirm">
+          <div class="grid grid-3">
+            <div class="card">
+              <label for="name">Full name</label>
+              <input id="name" name="name" required style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+            </div>
+            <div class="card">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+            </div>
+            <div class="card">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required placeholder="+1 724 467 2116" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+            </div>
+            <div class="card">
+              <label for="dept">Department</label>
+              <select id="dept" name="dept" required style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+                <option value="">Choose…</option>
+                <option>Cancer</option>
+                <option>Heart and vascular</option>
+                <option>Neurosurgery</option>
+                <option>Orthopaedics</option>
+                <option>Primary care</option>
+                <option>Women's health</option>
+              </select>
+            </div>
+            <div class="card">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+            </div>
+            <div class="card">
+              <label for="time">Preferred time</label>
+              <input id="time" name="time" type="time" required style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem">
+            </div>
+            <div class="card" style="grid-column:1/-1">
+              <label for="notes">Reason for visit (optional)</label>
+              <textarea id="notes" name="notes" rows="4" style="width:100%;padding:.6rem;border:1px solid var(--border);border-radius:.5rem"></textarea>
+            </div>
+          </div>
+          <p style="margin-top:.8rem">
+            <button class="btn btn-primary" type="submit">Request appointment</button>
+            <a class="btn btn-secondary" href="https://wa.me/17244672116" target="_blank" rel="noopener">Message on WhatsApp</a>
+          </p>
+          <div id="confirm" class="card" hidden role="status" style="margin-top:1rem">Thank you — we will reach out by WhatsApp soon.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <strong>Address</strong>
+            <div>800 Spruce St<br>Philadelphia, PA 19107<br>United States</div>
+          </div>
+          <div class="card">
+            <strong>WhatsApp</strong>
+            <div><a href="https://wa.me/17244672116" target="_blank" rel="noopener">+1 724 467 2116</a></div>
+          </div>
+          <div class="card">
+            <strong>Hours</strong>
+            <div class="list">
+              <div>Emergency — 24/7</div>
+              <div>Outpatient — Mon to Fri 8a to 6p</div>
+              <div>Imaging — Mon to Sat 8a to 5p</div>
+              <div>Labs — Mon to Fri 7a to 5p</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div>© <span id="year"></span> Pen medical. All rights reserved.</div>
+      <nav>
+        <a href="#specialties">Specialties</a> ·
+        <a href="#services">Services</a> ·
+        <a href="#conditions">Conditions</a> ·
+        <a href="#appointment">Appointments</a> ·
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </footer>
+</body>
+</html>
